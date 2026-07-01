@@ -1,0 +1,142 @@
+ <!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registro de Estudiantes</title>
+  <link rel="stylesheet" href="registro.css" />
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="logo-mark">MR</div>
+      <div>
+        <h1>Registro de Estudiantes y notas</h1>
+        <p class="subtitle">Control de notas por trimestre en mallco rancho</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="card form-card">
+      <h2 class="section-title">Agregar Estudiante</h2>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="nombre">Nombre</label>
+          <input type="text" id="nombre" placeholder="gelen" />
+        </div>
+        <div class="field">
+          <label for="apellido">Apellido</label>
+          <input type="text" id="apellido" placeholder="meneces" />
+        </div>
+        <div class="field">
+          <label for="carnet">Carnet de Identidad</label>
+          <input type="text" id="carnet" placeholder="456789" />
+        </div>
+        <div class="field">
+          <label for="curso">Curso</label>
+          <input type="text" id="curso" WhatsApp Image 2026-06-14 at 21.17.15placeholder="5to secc" />
+        </div>
+      </div>
+
+      <div class="notas-grid">
+        <div class="field">
+          <label for="t1">Nota 1er Trimestre</label>
+          <input type="number" id="t1" min="0" max="100" placeholder="0 - 100" />
+        </div>
+        <div class="field">
+          <label for="t2">Nota 2do Trimestre</label>
+          <input type="number" id="t2" min="0" max="100" placeholder="0 - 100" />
+        </div>
+        <div class="field">
+          <label for="t3">Nota 3er Trimestre</label>
+          <input type="number" id="t3" min="0" max="100" placeholder="0 - 100" />
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button id="btn-agregar" onclick="agregarEstudiante()">
+          <span>＋</span> Agregar Estudiante
+        </button>
+        <button id="btn-limpiar" class="btn-secondary" onclick="limpiarFormulario()">
+          Limpiar
+        </button>
+      </div>
+
+      <div id="mensaje-error" class="mensaje-error oculto"></div>
+    </section>
+
+   
+    <section class="card filtros-card">
+      <div class="filtros-row">
+        <input type="text" id="buscador" placeholder=" Buscar por nombre, carnet o curso..." oninput="filtrarEstudiantes()" />
+        <select id="filtro-estado" onchange="filtrarEstudiantes()">
+          <option value="todos">Todos</option>
+          <option value="aprobado">Aprobados</option>
+          <option value="reprobado">Reprobados</option>
+        </select>
+      </div>
+    </section>
+
+    
+    <section id="stats-section" class="stats-row oculto">
+      <div class="stat-box">
+        <span class="stat-num" id="stat-total">0</span>
+        <span class="stat-label">Total</span>
+      </div>
+      <div class="stat-box aprobado-box">
+        <span class="stat-num" id="stat-aprobados">0</span>
+        <span class="stat-label">Aprobados</span>
+      </div>
+      <div class="stat-box reprobado-box">
+        <span class="stat-num" id="stat-reprobados">0</span>
+        <span class="stat-label">Reprobados</span>
+      </div>
+      <div class="stat-box promedio-box">
+        <span class="stat-num" id="stat-promedio">—</span>
+        <span class="stat-label">Promedio general</span>
+      </div>
+    </section>
+
+   
+    <section class="card tabla-card">
+      <h2 class="section-title">Listado de Estudiantes</h2>
+
+      <div class="tabla-wrapper">
+        <table id="tabla-estudiantes">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Nombre</th>
+              <th>Apellido</th>
+              <th>Carnet</th>
+              <th>Curso</th>
+              <th>nota 1</th>
+              <th>nota 2</th>
+              <th>nota 3</th>
+              <th>Promedio</th>
+              <th>       </th>
+              <th>       </th>
+            </tr>
+          </thead>
+          <tbody id="tabla-body">
+          </tbody>
+        </table>
+
+        <div id="estado-vacio" class="estado-vacio">
+          <p>Aún no hay estudiantes registrados.</p>
+          <p>Completa el formulario de arriba para agregar el primero.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Sistema de Registro Escolar &nbsp;|&nbsp; <span id="year"></span></p>
+  </footer>
+
+  <script src="registro.js"></script>
+</body>
+</html>
